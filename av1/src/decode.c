@@ -2967,7 +2967,7 @@ int dav1d_decode_frame_init(Dav1dFrameContext *const f) {
             f->lf.cdef_line[0][0] = ptr + y_stride * 0;
             f->lf.cdef_line[1][0] = ptr + y_stride * 2;
         }
-        ptr += llabs(y_stride) * f->sbh * 4;
+        ptr += (ptrdiff_t)llabs(y_stride) * f->sbh * 4;
         if (uv_stride < 0) {
             f->lf.cdef_line[0][1] = ptr - uv_stride * (f->sbh * 8 - 1);
             f->lf.cdef_line[0][2] = ptr - uv_stride * (f->sbh * 8 - 3);
@@ -2981,12 +2981,12 @@ int dav1d_decode_frame_init(Dav1dFrameContext *const f) {
         }
 
         if (need_cdef_lpf_copy) {
-            ptr += llabs(uv_stride) * f->sbh * 8;
+            ptr += (ptrdiff_t)llabs(uv_stride) * f->sbh * 8;
             if (y_stride < 0)
                 f->lf.cdef_lpf_line[0] = ptr - y_stride * (f->sbh * 4 - 1);
             else
                 f->lf.cdef_lpf_line[0] = ptr;
-            ptr += llabs(y_stride) * f->sbh * 4;
+            ptr += (ptrdiff_t)llabs(y_stride) * f->sbh * 4;
             if (uv_stride < 0) {
                 f->lf.cdef_lpf_line[1] = ptr - uv_stride * (f->sbh * 4 - 1);
                 f->lf.cdef_lpf_line[2] = ptr - uv_stride * (f->sbh * 8 - 1);
@@ -3024,7 +3024,7 @@ int dav1d_decode_frame_init(Dav1dFrameContext *const f) {
             f->lf.lr_lpf_line[0] = ptr - y_stride * (num_lines - 1);
         else
             f->lf.lr_lpf_line[0] = ptr;
-        ptr += llabs(y_stride) * num_lines;
+        ptr += (ptrdiff_t)llabs(y_stride) * num_lines;
         if (uv_stride < 0) {
             f->lf.lr_lpf_line[1] = ptr - uv_stride * (num_lines * 1 - 1);
             f->lf.lr_lpf_line[2] = ptr - uv_stride * (num_lines * 2 - 1);
