@@ -109,6 +109,29 @@ uses 4 MB. Riptide's DEVELOPMENT.md has the details found while setting this up.
 system folder from your own copy of its user archive (not installed by the script: MUI's user
 archive is not ours to fetch); Zune comes only with the AROS ROM.
 
+### Running the programs on it
+
+* **Memory.** The RTG system has 4 MB Fast RAM (Zorro II room), less than Quill alone. For the
+  programs, add CPU-slot RAM, which takes no Zorro II space, and a 68040 (the programs' CPU):
+  `[memory]` `accelerator = "64M"` and `[cpu]` `model = "68040"`, `jit = true` in a copy of
+  `wb314-rtg.toml`.
+* **The drawer.** Mount a host folder as a second volume (`[[filesys]]`, `volume = "Work"`) holding
+  the program with its Fonts, TrueType and Dict drawers (from Quill's `fonts-amiga/`, `fonts/` and
+  `dict/`), as a single-app package has them.
+* **Start it after the Workbench.** Started from `S:User-Startup` itself, a program that opens its
+  window quickly (Ledger, Folio) meets the Workbench's own reset at the end of the boot: "Intuition is
+  attempting to reset the Workbench screen", and the Workbench falls back to a 640x256 native mode.
+  Start it in the background with a pause instead: in `S:User-Startup`
+  `Run >NIL: Execute Work:autorun`, and `Wait 20` before the program in that script. Language:
+  `language=de` in `PROGDIR:<Program>.prefs` (Quill, Ledger, Dispatch) or `LANG=de` (Easel, Folio).
+* **MUI 3.8** from Aminet's `util/libs/mui38usr.lha`: its `MUI` drawer copied to `SYS:MUI` and the
+  block its installer adds to `S:User-Startup` (`Assign MUI:`, `MUI:Libs` to `LIBS:`, `MUI:Locale`
+  to `LOCALE:`).
+
+Checked this way (2026-12-30): all five programs start and draw in English and German at 640x480 in
+24-bit; the runs found garbled ribbon captions in Quill and Ledger (a vbcc -O2 miscompile, fixed) and
+a dav1d file that the bundle's vbcc wouldn't compile (Easel, fixed).
+
 ### Copperline
 
 Run it from its configuration's directory:
